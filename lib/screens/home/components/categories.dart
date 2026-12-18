@@ -7,7 +7,13 @@ import '../../../constants.dart';
 class Categories extends StatelessWidget {
   const Categories({
     Key? key,
+    this.categories,
+    this.onCategorySelected,
+    this.selectedCategoryId,
   }) : super(key: key);
+  final List<Category>? categories;
+  final ValueChanged<String?>? onCategorySelected;
+  final String? selectedCategoryId;
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +21,16 @@ class Categories extends StatelessWidget {
       height: 84,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: demo_categories.length,
+        itemCount: (categories ?? demo_categories).length,
         itemBuilder: (context, index) => CategoryCard(
-          icon: demo_categories[index].icon,
-          title: demo_categories[index].title,
-          press: () {},
+          icon: (categories ?? demo_categories)[index].icon,
+          title: (categories ?? demo_categories)[index].title,
+          press: () {
+            final category = (categories ?? demo_categories)[index];
+            onCategorySelected?.call(
+              selectedCategoryId == category.id ? null : category.id,
+            );
+          },
         ),
         separatorBuilder: (context, index) =>
             const SizedBox(width: defaultPadding),
@@ -53,7 +64,11 @@ class CategoryCard extends StatelessWidget {
             vertical: defaultPadding / 2, horizontal: defaultPadding / 4),
         child: Column(
           children: [
-            SvgPicture.asset(icon),
+            icon.startsWith('http')
+                ? (icon.toLowerCase().endsWith('.svg')
+                    ? SvgPicture.network(icon, height: 32)
+                    : Image.network(icon, height: 32))
+                : SvgPicture.asset(icon.isNotEmpty ? icon : 'assets/icons/dress.svg'),
             const SizedBox(height: defaultPadding / 2),
             Text(
               title,

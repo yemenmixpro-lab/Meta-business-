@@ -10,11 +10,13 @@ class ProductCard extends StatelessWidget {
     required this.price,
     required this.press,
     required this.bgColor,
+    this.currency = 'ر.ي',
   }) : super(key: key);
   final String image, title;
   final VoidCallback press;
-  final int price;
+  final double price;
   final Color bgColor;
+  final String currency;
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +38,21 @@ class ProductCard extends StatelessWidget {
                 borderRadius: const BorderRadius.all(
                     Radius.circular(defaultBorderRadius)),
               ),
-              child: Image.asset(
-                image,
-                height: 132,
-              ),
+              child: image.startsWith('http')
+                  ? Image.network(
+                      image,
+                      height: 132,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const SizedBox(
+                        height: 132,
+                        child: Icon(Icons.image_not_supported_outlined),
+                      ),
+                    )
+                  : Image.asset(
+                      image.isNotEmpty ? image : 'assets/images/product_0.png',
+                      height: 132,
+                      fit: BoxFit.cover,
+                    ),
             ),
             const SizedBox(height: defaultPadding / 2),
             Row(
@@ -52,7 +65,7 @@ class ProductCard extends StatelessWidget {
                 ),
                 const SizedBox(width: defaultPadding / 4),
                 Text(
-                  "\$" + price.toString(),
+                  "${price.toStringAsFixed(price == price.roundToDouble() ? 0 : 2)} $currency",
                   style: Theme.of(context).textTheme.subtitle2,
                 ),
               ],

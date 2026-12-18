@@ -9,7 +9,11 @@ import 'section_title.dart';
 class NewArrivalProducts extends StatelessWidget {
   const NewArrivalProducts({
     Key? key,
+    this.products,
+    this.currency = 'ر.ي',
   }) : super(key: key);
+  final List<Product>? products;
+  final String currency;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +22,7 @@ class NewArrivalProducts extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: defaultPadding),
           child: SectionTitle(
-            title: "New Arrival",
+            title: "الإضافات الجديدة",
             pressSeeAll: () {},
           ),
         ),
@@ -28,20 +32,21 @@ class NewArrivalProducts extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: List.generate(
-              demo_product.length,
+              (products ?? demo_product).length,
               (index) => Padding(
                 padding: const EdgeInsets.only(right: defaultPadding),
                 child: ProductCard(
-                  title: demo_product[index].title,
-                  image: demo_product[index].image,
-                  price: demo_product[index].price,
-                  bgColor: demo_product[index].bgColor,
+                  title: (products ?? demo_product)[index].title,
+                  image: (products ?? demo_product)[index].image,
+                  price: (products ?? demo_product)[index].price,
+                  bgColor: (products ?? demo_product)[index].bgColor,
+                  currency: currency,
                   press: () {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) =>
-                              DetailsScreen(product: demo_product[index]),
+                              DetailsScreen(product: (products ?? demo_product)[index]),
                         ));
                   },
                 ),

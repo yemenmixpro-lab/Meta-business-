@@ -12,17 +12,22 @@ const OutlineInputBorder outlineInputBorder = OutlineInputBorder(
 class SearchForm extends StatelessWidget {
   const SearchForm({
     Key? key,
+    this.onChanged,
+    this.onFilter,
   }) : super(key: key);
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onFilter;
 
   @override
   Widget build(BuildContext context) {
     return Form(
       child: TextFormField(
+        onChanged: onChanged,
         onSaved: (value) {},
         decoration: InputDecoration(
           filled: true,
           fillColor: Colors.white,
-          hintText: "Search items...",
+          hintText: "ابحث عن خدمة...",
           border: outlineInputBorder,
           enabledBorder: outlineInputBorder,
           focusedBorder: outlineInputBorder,
@@ -44,7 +49,7 @@ class SearchForm extends StatelessWidget {
                     borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: onFilter,
                 child: SvgPicture.asset("assets/icons/Filter.svg"),
               ),
             ),

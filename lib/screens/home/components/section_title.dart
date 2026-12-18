@@ -24,7 +24,7 @@ class SectionTitle extends StatelessWidget {
         TextButton(
           onPressed: pressSeeAll,
           child: const Text(
-            "See All",
+            "عرض الكل",
             style: TextStyle(color: Colors.black54),
           ),
         )
