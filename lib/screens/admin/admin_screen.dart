@@ -80,11 +80,11 @@ class _AdminScreenState extends State<AdminScreen> {
     if (settings == null) return;
     try {
       if (settings!['id'] == null) {
-        await _client.from('app_settings').insert(settings);
+        await _client.from('app_settings').insert(settings!);
       } else {
         await _client
             .from('app_settings')
-            .update(settings)
+            .update(settings!)
             .eq('id', settings!['id']);
       }
       if (!mounted) return;
@@ -108,7 +108,7 @@ class _AdminScreenState extends State<AdminScreen> {
     for (final field in fields) {
       final value = initial?[field.key];
       controllers[field.key] =
-          TextEditingController(text: value?.toString() ?? field.defaultValue);
+          TextEditingController(text: value?.toString() ?? '');
     }
     final active = ValueNotifier<bool>(
       initial?['is_active'] as bool? ?? true,
@@ -145,7 +145,7 @@ class _AdminScreenState extends State<AdminScreen> {
                 ValueListenableBuilder<bool>(
                   valueListenable: active,
                   builder: (_, value, __) => SwitchListTile(
-                    contentPadding: Edge.zero,
+                    contentPadding: EdgeInsets.zero,
                     title: const Text('مفعّل'),
                     value: value,
                     onChanged: (enabled) => active.value = enabled,
@@ -587,14 +587,11 @@ class _FieldSpec {
   final bool multiline;
   final bool number;
   final bool decimal;
-  final String defaultValue;
-
   const _FieldSpec(
     this.key,
     this.label, {
     this.multiline = false,
     this.number = false,
     this.decimal = false,
-    this.defaultValue = '',
   });
 }

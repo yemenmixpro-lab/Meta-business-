@@ -230,13 +230,13 @@ class _DetailsScreenState extends State<DetailsScreen> {
                       Expanded(
                         child: Text(
                           product.title,
-                          style: Theme.of(context).textTheme.headline6,
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
                       ),
                       const SizedBox(width: defaultPadding),
                       Text(
                         "${product.price.toStringAsFixed(product.price == product.price.roundToDouble() ? 0 : 2)} $currency",
-                        style: Theme.of(context).textTheme.headline6,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ],
                   ),

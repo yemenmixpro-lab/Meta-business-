@@ -66,7 +66,7 @@ class ProductCard extends StatelessWidget {
                 const SizedBox(width: defaultPadding / 4),
                 Text(
                   "${price.toStringAsFixed(price == price.roundToDouble() ? 0 : 2)} $currency",
-                  style: Theme.of(context).textTheme.subtitle2,
+                  style: Theme.of(context).textTheme.labelLarge,
                 ),
               ],
             )

@@ -6,7 +6,8 @@ import 'package:stylish/screens/home/home_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (SUPABASE_URL.startsWith('http') && !SUPABASE_URL.contains('SUPABASE_URL')) {
+  if (SUPABASE_URL.startsWith('http') &&
+      SUPABASE_ANON_KEY.isNotEmpty) {
     await Supabase.initialize(
       url: SUPABASE_URL,
       anonKey: SUPABASE_ANON_KEY,
@@ -40,7 +41,7 @@ class MyApp extends StatelessWidget {
           elevation: 0,
         ),
         textTheme: const TextTheme(
-          bodyText2: TextStyle(color: Colors.black54),
+          bodyMedium: TextStyle(color: Colors.black54),
         ),
       ),
       home: const HomeScreen(),

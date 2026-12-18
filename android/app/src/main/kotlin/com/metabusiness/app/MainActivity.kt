@@ -1,4 +1,4 @@
-package com.example.stylish
+package com.metabusiness.app
 
 import io.flutter.embedding.android.FlutterActivity
 

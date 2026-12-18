@@ -150,6 +150,23 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  List<Product> get filteredProducts {
+    var result = products;
+    if (selectedCategoryId != null && selectedCategoryId!.isNotEmpty) {
+      result = result
+          .where((product) => product.categoryId == selectedCategoryId)
+          .toList();
+    }
+    if (searchQuery.trim().isNotEmpty) {
+      final query = searchQuery.trim().toLowerCase();
+      result = result.where((product) {
+        return product.title.toLowerCase().contains(query) ||
+            product.description.toLowerCase().contains(query);
+      }).toList();
+    }
+    return result;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -167,22 +184,6 @@ class _HomeScreenState extends State<HomeScreen> {
         });
       }
 
-      List<Product> get filteredProducts {
-        var result = products;
-        if (selectedCategoryId != null && selectedCategoryId!.isNotEmpty) {
-          result = result
-              .where((product) => product.categoryId == selectedCategoryId)
-              .toList();
-        }
-        if (searchQuery.trim().isNotEmpty) {
-          final query = searchQuery.trim().toLowerCase();
-          result = result.where((product) {
-            return product.title.toLowerCase().contains(query) ||
-                product.description.toLowerCase().contains(query);
-          }).toList();
-        }
-        return result;
-      }
       return;
     }
 
@@ -273,7 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(width: defaultPadding / 2),
             Text(
               appName,
-              style: Theme.of(context).textTheme.bodyText1,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ],
         ),
@@ -295,14 +296,14 @@ class _HomeScreenState extends State<HomeScreen> {
               "تسوّق خدماتك",
               style: Theme.of(context)
                   .textTheme
-                  .headline4!
+                  .headlineMedium!
                   .copyWith(fontWeight: FontWeight.w500, color: Colors.black),
             ),
             const Text(
               "كل ما تحتاجه في مكان واحد",
               style: TextStyle(fontSize: 18),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: defaultPadding),
               child: SearchForm(
                 onChanged: (value) =>
@@ -317,7 +318,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.symmetric(
                     vertical: 10, horizontal: defaultPadding),
                 margin: const EdgeInsets.only(bottom: defaultPadding),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: primary,
                   borderRadius:
                       BorderRadius.all(Radius.circular(defaultBorderRadius)),
