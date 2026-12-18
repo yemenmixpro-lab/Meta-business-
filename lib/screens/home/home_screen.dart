@@ -270,7 +270,25 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset("assets/icons/Location.svg"),
+            logoUrl.isNotEmpty
+                ? Image.network(
+                    logoUrl,
+                    width: 28,
+                    height: 28,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Image.asset(
+                      "assets/images/image_fa0f096c.jpg",
+                      width: 28,
+                      height: 28,
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                : Image.asset(
+                    "assets/images/image_fa0f096c.jpg",
+                    width: 28,
+                    height: 28,
+                    fit: BoxFit.cover,
+                  ),
             const SizedBox(width: defaultPadding / 2),
             Text(
               appName,
