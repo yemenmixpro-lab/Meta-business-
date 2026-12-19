@@ -69,7 +69,14 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            if (releaseKeyAlias != null &&
+                releaseKeyPassword != null &&
+                releaseStoreFile != null &&
+                releaseStorePassword != null) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
         }
     }
 }
