@@ -7,11 +7,17 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   if (SUPABASE_URL.startsWith('http') &&
-      SUPABASE_ANON_KEY.isNotEmpty) {
-    await Supabase.initialize(
-      url: SUPABASE_URL,
-      anonKey: SUPABASE_ANON_KEY,
-    );
+      SUPABASE_ANON_KEY.isNotEmpty &&
+      !SUPABASE_URL.contains('SUPABASE_URL')) {
+    try {
+      await Supabase.initialize(
+        url: SUPABASE_URL,
+        anonKey: SUPABASE_ANON_KEY,
+      );
+    } catch (error, stackTrace) {
+      debugPrint('Supabase initialization failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
   }
 
   runApp(const MyApp());

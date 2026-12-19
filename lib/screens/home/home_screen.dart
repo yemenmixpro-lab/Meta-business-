@@ -36,7 +36,9 @@ class _HomeScreenState extends State<HomeScreen> {
   String? selectedCategoryId;
 
   bool get isSupabaseReady =>
-      SUPABASE_URL.startsWith('http') && !SUPABASE_URL.contains('SUPABASE_URL');
+      SUPABASE_URL.startsWith('http') &&
+      SUPABASE_ANON_KEY.isNotEmpty &&
+      !SUPABASE_URL.contains('SUPABASE_URL');
 
   Color _parseColor(String? value, Color fallback) {
     if (value == null || value.isEmpty) return fallback;
@@ -245,7 +247,8 @@ class _HomeScreenState extends State<HomeScreen> {
           loading = false;
         });
       }
-    } catch (_) {
+    } catch (error) {
+      debugPrint('Supabase content load failed: $error');
       if (mounted) {
         setState(() {
           categories = demo_categories;

@@ -28,7 +28,9 @@ class _DetailsScreenState extends State<DetailsScreen> {
   bool favorite = false;
 
   bool get isSupabaseReady =>
-      SUPABASE_URL.startsWith('http') && !SUPABASE_URL.contains('SUPABASE_URL');
+      SUPABASE_URL.startsWith('http') &&
+      SUPABASE_ANON_KEY.isNotEmpty &&
+      !SUPABASE_URL.contains('SUPABASE_URL');
 
   @override
   void initState() {
